@@ -1,0 +1,21 @@
+# Property Watchdog – example configuration
+# Copy to config.yaml and fill in your values.
+
+# Listing URL to monitor (e.g. nehnutelnosti.sk search results)
+listing_url: "https://www.nehnutelnosti.sk/vysledky/2-izbove-byty/bratislava-ruzinov/predaj"
+
+# SMTP settings for sending notifications
+smtp:
+  host: "smtp.example.com"
+  port: 587
+  user: "email@example.com"
+  password: "your-app-password"
+  use_tls: true
+
+# Recipients (multiple emails allowed)
+recipients:
+  - "you@example.com"
+  # - "other@example.com"
+
+# Optional: path to JSON file where seen property IDs are stored (default: data/seen_properties.json)
+# db_path: "data/seen_properties.json"
