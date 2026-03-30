@@ -23,6 +23,7 @@ class Config:
     smtp: SMTPConfig
     recipients: list[str]
     db_path: str | None = None
+    proxy: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "Config":
@@ -52,11 +53,18 @@ class Config:
         if db_path is not None and not isinstance(db_path, str):
             raise ValueError("config 'db_path' must be a string or omitted")
 
+        proxy = data.get("proxy")
+        if proxy is not None:
+            if not isinstance(proxy, str):
+                raise ValueError("config 'proxy' must be a string in format 'ip:port' or a URL")
+            proxy = proxy.strip() or None
+
         return cls(
             listing_url=listing_url.strip(),
             smtp=smtp,
             recipients=list(recipients),
             db_path=db_path.strip() if isinstance(db_path, str) and db_path.strip() else None,
+            proxy=proxy,
         )
 
 

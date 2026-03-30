@@ -16,14 +16,14 @@ logger = logging.getLogger(__name__)
 class NehnutelnostiSkParser(BaseParser):
     """Parser for https://www.nehnutelnosti.sk listing and pagination (MuiPagination-ul)."""
 
-    def fetch_all_properties(self, listing_url: str) -> list[Property]:
+    def fetch_all_properties(self, listing_url: str, *, proxy: str | None = None) -> list[Property]:
         seen_links: set[str] = set()
         properties: list[Property] = []
 
-        page_urls = self._get_listing_page_urls(listing_url)
+        page_urls = self._get_listing_page_urls(listing_url, proxy=proxy)
         for url in page_urls:
             try:
-                html = fetch(url)
+                html = fetch(url, proxy=proxy)
                 items = self._parse_listing_page(html, base_url=url)
                 for prop in items:
                     link = prop.link
@@ -35,11 +35,11 @@ class NehnutelnostiSkParser(BaseParser):
 
         return properties
 
-    def _get_listing_page_urls(self, listing_url: str) -> list[str]:
+    def _get_listing_page_urls(self, listing_url: str, *, proxy: str | None = None) -> list[str]:
         """Collect first page URL and all pagination links from MuiPagination-ul."""
         urls = [listing_url]
         try:
-            html = fetch(listing_url)
+            html = fetch(listing_url, proxy=proxy)
             soup = BeautifulSoup(html, "html.parser")
             pagination = soup.find(class_="MuiPagination-ul")
             if pagination:

@@ -17,5 +17,8 @@ recipients:
   - "you@example.com"
   # - "other@example.com"
 
+# Optional: HTTP/HTTPS proxy (ip:port or full URL, e.g. "1.2.3.4:3128" or "http://1.2.3.4:3128")
+# proxy: "1.2.3.4:3128"
+
 # Optional: path to JSON file where seen property IDs are stored (default: data/seen_properties.json)
 # db_path: "data/seen_properties.json"

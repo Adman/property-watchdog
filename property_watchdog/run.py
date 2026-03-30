@@ -47,7 +47,7 @@ def run(config_path: Path | None = None) -> int:
         return 1
 
     try:
-        properties = p.fetch_all_properties(listing_url)
+        properties = p.fetch_all_properties(listing_url, proxy=config.proxy)
     except Exception as e:
         logger.exception("Failed to fetch listings: %s", e)
         return 1
