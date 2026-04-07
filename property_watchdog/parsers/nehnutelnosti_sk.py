@@ -82,7 +82,7 @@ class NehnutelnostiSkParser(BaseParser):
                     text = p.get_text(strip=True)
                     if not text:
                         continue
-                    if (re.search(r"\d+\s+m²", text) or "m²" in text) and len(text) < 30:
+                    if re.search(r"\d+\s+m²", text) and len(text) < 30:
                         square_meters = text
                     elif "€" in text and len(text) < 30 and (price is None or "€/m²" not in text):
                         price = text
